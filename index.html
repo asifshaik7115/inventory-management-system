@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockFlow — Inventory Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">S</span><span>StockFlow</span></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-view="products"><span>▦</span> Products</button>
+      <button class="nav-item" data-view="transactions"><span>⇄</span> Transactions</button>
+      <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div><p class="eyebrow">INVENTORY</p><h1 id="page-title">Dashboard</h1></div>
+      <button class="primary" id="add-product-btn">＋ Add Product</button>
+    </header>
+
+    <section id="dashboard-view" class="view active">
+      <div class="stats">
+        <article><div class="stat-icon blue">▦</div><div><p>Total Products</p><h2 id="total-products">0</h2></div></article>
+        <article><div class="stat-icon green">↗</div><div><p>Inventory Value</p><h2 id="inventory-value">$0</h2></div></article>
+        <article><div class="stat-icon amber">⚠</div><div><p>Low Stock</p><h2 id="low-stock">0</h2></div></article>
+        <article><div class="stat-icon red">●</div><div><p>Out of Stock</p><h2 id="out-stock">0</h2></div></article>
+      </div>
+      <div class="grid">
+        <article class="panel"><div class="panel-head"><h3>Recent Products</h3></div><div id="recent-products"></div></article>
+        <article class="panel"><div class="panel-head"><h3>Low Stock Alerts</h3></div><div id="alerts"></div></article>
+      </div>
+    </section>
+
+    <section id="products-view" class="view">
+      <div class="toolbar"><input id="search" type="search" placeholder="Search products..."><select id="category-filter"><option value="">All categories</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody id="product-table"></tbody></table></div>
+    </section>
+
+    <section id="transactions-view" class="view">
+      <div class="transaction-actions"><button class="primary" id="stock-in-btn">＋ Stock In</button><button class="secondary" id="stock-out-btn">− Stock Out</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>Type</th><th>Quantity</th><th>Date</th></tr></thead><tbody id="transaction-table"></tbody></table></div>
+    </section>
+
+    <section id="reports-view" class="view">
+      <div class="grid"><article class="panel"><div class="panel-head"><h3>Inventory Summary</h3><button class="secondary" id="export-btn">Export CSV</button></div><div id="report-summary"></div></article><article class="panel"><div class="panel-head"><h3>Stock by Category</h3></div><div id="category-report"></div></article></div>
+    </section>
+  </main>
+
+  <dialog id="product-modal">
+    <form id="product-form" method="dialog"><div class="modal-head"><h2 id="product-modal-title">Add Product</h2><button type="button" class="icon-btn" data-close>×</button></div>
+      <input type="hidden" id="product-id">
+      <label>Product Name<input id="product-name" required></label>
+      <div class="form-row"><label>SKU<input id="product-sku" required></label><label>Category<input id="product-category" required></label></div>
+      <div class="form-row"><label>Price<input id="product-price" type="number" min="0" step="0.01" required></label><label>Stock<input id="product-stock" type="number" min="0" required></label></div>
+      <label>Low Stock Threshold<input id="product-low" type="number" min="0" value="10" required></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" type="submit">Save Product</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="transaction-modal"><form id="transaction-form" method="dialog"><div class="modal-head"><h2 id="transaction-modal-title">Stock In</h2><button type="button" class="icon-btn" data-close>×</button></div><input type="hidden" id="transaction-type"><label>Product<select id="transaction-product" required></select></label><label>Quantity<input id="transaction-quantity" type="number" min="1" required></label><div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" type="submit">Confirm</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
